@@ -1,6 +1,6 @@
 # Explainable Medical AI
 
-**Status:** Basic CPU synthetic tabular pilot implemented and executed; medical images, full attribution comparison and clinical validation are pending.
+**Status:** Version 0.2.0: synthetic tabular and image explanation pilots executed; real medical-image and broader research validation remain pending.
 
 ## Quickstart: implemented synthetic pilot (v0.1.0)
 
@@ -16,7 +16,24 @@ xai run synthetic --profile pilot --config configs/x01_x02_pilot.json --output r
 
 The output directory must be new; choose another path for repeat runs. It contains a run manifest, case-level CSV and metric summary. See [measured synthetic example](examples/pilot/README.md), [metrics](examples/pilot/metrics.csv) and [provenance](examples/pilot/run.json). Two independent synthetic environments, six predictors including negative controls, 36 aggregate and 1,728 explanation-case rows. One deliberately shortcut-dependent logistic baseline has AUROC 0.978 in the clean synthetic environment and 0.120 under the changed shortcut/proxy environment. Not a medical result.
 
-Local source tests, wheel build and installed CLI reproduction passed on Python 3.12; Ruff and hosted CI are configured but were not executed locally. Synthetic pilot only, not patient care or a claim of research novelty. The [backlog](BACKLOG.md) tracks incomplete scope.
+Local source tests, wheel build and installed CLI reproduction passed on Python 3.12; Ruff was unavailable locally; the v0.1.0 hosted CI completed successfully. Synthetic pilot only, not patient care or a claim of research novelty. The [backlog](BACKLOG.md) tracks incomplete scope.
+
+## Phase 2: image explanations
+
+```bash
+python -m pip install -c requirements-lock.txt -e .
+xai run image --profile pilot --output runs/image-pilot
+```
+A trainable tiny NumPy CNN uses a 3×3 convolution, ReLU, global average pooling and logistic output. The model contract and synthetic data generator are identical to the reliability repository. Evaluations compare class-specific Grad-CAM, Integrated Gradients and block occlusion against edge, random ranking and random-parameter Grad-CAM controls, two declared replacements (zero and train-only mean), and a fixed 20% pixel deletion/insertion budget. Target class is frozen before perturbation; IG completeness is measured on logits. Localization of synthetic signal/shortcut regions is reported separately from faithfulness. [Measured example](examples/phase2/metrics.csv) includes 24 aggregate and 288 case/attribution rows across clean and inverted-shortcut synthetic conditions. Exact finite-difference gradient and known-function tests are included. This is one small CNN, one seed and synthetic shapes, not a clinical study or comparison of modern foundation models.
+
+### Optional verified local dataset
+
+The [official MedMNIST repository](https://github.com/MedMNIST/MedMNIST) documents the train/val/test arrays, dataset terms and [official Zenodo distribution](https://doi.org/10.5281/zenodo.10519652). Select a binary 28×28 grayscale subset, e.g. PneumoniaMNIST, verify the original source/terms and correct release, and compute the downloaded file's SHA256. Do not infer patient grouping from split names. No file is downloaded automatically.
+```bash
+xai run image --profile pilot --dataset data/pneumoniamnist.npz --sha256 YOUR_VERIFIED_SHA256 --confirm-data-terms --output runs/local-image
+```
+The loader verifies file hash, six required arrays, uint8 grayscale shape, binary labels and exact cross-split duplicates. Patient-level grouping is unknown unless independently audited. Case tables, model parameters and images are not committed. This path was exercised using a synthetic NPZ fixture, not real medical images.
+
 
 ## Mission
 Develop a reproducible framework to measure whether explanations of medical machine-learning predictions are faithful to a model, stable under plausible perturbations, appropriately uncertain, and useful for understanding errors. The central output is evidence about explanation quality, not attractive heatmaps or an automated diagnostic system.
