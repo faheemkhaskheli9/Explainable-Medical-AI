@@ -1,13 +1,21 @@
 # Ordered implementation backlog
 
 ## Execution policy
-All tasks below are open; this is the authoritative backlog. Work in dependency order, pick the earliest unblocked priority, and update task status with commit, tests, actual artifacts and unresolved limitations. One logical change per commit; run relevant tests, lint and smoke run before committing. Do not mark experiments complete before real execution and inspection. Record literature/source links and adversarial review in an experiment note before implementing each method. Do not regenerate the backlog instead of implementing open work. Reassess scope after actual pilot data, resource measurements and research review.
+Tasks below are OPEN unless explicitly tracked in the implementation status; this is the authoritative backlog. Work in dependency order, pick the earliest unblocked priority, and update task status with commit, tests, actual artifacts and unresolved limitations. One logical change per commit; run relevant tests, lint and smoke run before committing. Do not mark experiments complete before real execution and inspection. Record literature/source links and adversarial review in an experiment note before implementing each method. Do not regenerate the backlog instead of implementing open work. Reassess scope after actual pilot data, resource measurements and research review.
 
 Statuses: OPEN / IN PROGRESS / BLOCKED / DONE. P0 = foundation/MVP; P1 = core research; P2 = expansion conditional on evidence/access. All acceptance criteria are engineering/research targets, not clinical standards. Every experiment must have versioned configuration, data provenance, fixed splits, actual results, code commit, reproduced commands and limitations. Negative results count; fabricated values never count.
 
+## Implementation status — basic code (2026-12-29)
+
+XAI-001 and XAI-003–009: IN PROGRESS (synthetic split checks, baseline and oracle comparisons, four tests, wheel and installed CLI verified). XAI-002 remains OPEN; full evidence/method audit, dataset registry, multi-seed stability and uncertainty, conditional explainers, standard SHAP/Captum adapters, medical image study and complete M0 evaluation are pending.
+
+**Actual verification:** `python -m unittest discover -s tests -v`, source compilation, offline wheel build, wheel installation without fetching dependencies, and installed CLI rerun with byte-identical aggregate metrics passed. The [example report](examples/pilot/run.json) records actual configuration/source/input hashes and limitations. Ruff was unavailable locally; CI workflow configured, hosted CI not yet verified. No clinical data used. Two independent synthetic environments, six predictors including negative controls, 36 aggregate and 1,728 explanation-case rows. One deliberately shortcut-dependent logistic baseline has AUROC 0.978 in the clean synthetic environment and 0.120 under the changed shortcut/proxy environment. Not a medical result.
+
+Next: finish incomplete foundation acceptance criteria and full method/rights review before expanding. Do not mark M0 complete from this smoke pilot.
+
 ## Active implementation cycle — 2026-12-29
 
-**Focus:** X01–X02, reproducible synthetic explanation benchmark. This is the second two-week block (weeks 3–4) of a six-week portfolio cycle across the three medical research repositories, approximately 40 focused hours (4 hours/day, 5 days/week). These are estimates, not completion claims. All tasks remain OPEN until verified.
+**Focus:** X01–X02, reproducible synthetic explanation benchmark. This is the second two-week block (weeks 3–4) of a six-week portfolio cycle across the three medical research repositories, approximately 40 focused hours (4 hours/day, 5 days/week). These are estimates, not completion claims. Task statuses are tracked below; no experiment is complete until verified.
 
 | Working block | Existing tasks | Concrete output and acceptance check |
 |---|---|---|
@@ -52,7 +60,7 @@ This expands the active cycle within the authoritative backlog. Portfolio sequen
 **Release B gate:** XAI-010–012 actual held-out runs, negative-control checks and method assumptions verified. After 90 days: XAI-013–016 counterfactual feasibility and robustness, using independent constraint validator, all-attempt denominator, nearest-valid baseline and matched search budgets. XAI-017 viewer only after measured results; authorized clinical and human studies remain conditional.
 
 ### Engineering and evidence contract
-- Proposed commands are not implemented yet. CI: `ruff check .`, `pytest -q`, offline CPU toy smoke; pin installed dependencies and keep SHAP/Captum/PyTorch versions reproducible. No private images or employer clinical data.
+- The synthetic pilot command is implemented; additional planned commands are not. CI: `ruff check .`, `pytest -q`, offline CPU toy smoke; pin installed dependencies and keep SHAP/Captum/PyTorch versions reproducible. No private images or employer clinical data.
 - Each `runs/<run_id>/` includes `run.json` (commit/config/data hashes, model/background/masker versions, seeds, hardware, duration, status), `metrics.csv`, `cases.csv` (synthetic or permitted identifiers), attribution outputs and failure log; publish only rights-approved aggregate or synthetic outputs. Add `experiments/X01_X02.md` and `experiments/X03_X04.md` with protocol, prior-art comparison and actual limitations.
 - If perturbations leave the distribution or an oracle/negative control fails, investigate before reporting. Avoid equating attribution with causal effects or agreement with clinical truth. Keep CPU tabular first, small image models on 16 GB RAM/6 GB VRAM; measure actual memory before larger model use.
 

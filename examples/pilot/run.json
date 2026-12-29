@@ -1,0 +1,43 @@
+{
+  "status": "completed_synthetic_pilot",
+  "clinical_validation": false,
+  "config": {
+    "experiment": "x01_x02_synthetic",
+    "profile": "pilot",
+    "seed": 42,
+    "train_n": 600,
+    "validation_n": 200,
+    "test_n": 200,
+    "explain_n": 48,
+    "proxy_corr": 0.85,
+    "shifted_proxy_corr": 0.2,
+    "shifted_shortcut_sign": -1.0
+  },
+  "config_sha256": "fe85ff840006ee84118e14d5cb0d3b5f2088dc15b6aaf99c5de9818f918c43c4",
+  "input_hashes": {
+    "train": "5c4cb8cc7c97c23eab5a3f0816af26fe5b6ae0983c0413693449ebcf166a253d",
+    "validation": "c2957b817c48427867eee182402f49118eadbff28cb258f8de3eda2225d8b1a3",
+    "clean": "65405a501f7aa27b0f45a8c84c8474c52232dd899e8981d1c2c12c6a1b07480d",
+    "shifted": "4197230311e7bf1e06cf9fb2b41ae3657d62134ab3517eed79ed9bbec089f9e7",
+    "reference": "edd6a7dcd1a9ea907b45c82142e20b44e2b5be2f7fcab52568dd8bff8db954c3"
+  },
+  "git_commit": null,
+  "source_sha256": "fce394a8ebf8de7cdd56efcc61b692dea18b1e91d30b151e659104214f14dc5c",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0"
+  },
+  "duration_seconds": 0.5321948129999328,
+  "limitations": [
+    "Synthetic post-outcome shortcut is intentional; not a clinical predictor.",
+    "Fixed-reference replacement may be off-manifold; no conditional or causal SHAP.",
+    "Global permutation importance and local probability attributions are different quantities.",
+    "Single training seed; no image explanations, calibrated confidence, or clinical validation.",
+    "Random scores are ranking controls, not calibrated probability attributions."
+  ],
+  "metric_rows": 36,
+  "case_rows": 1728
+}

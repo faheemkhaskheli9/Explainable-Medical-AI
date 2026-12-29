@@ -1,0 +1,12 @@
+{
+  "experiment": "x01_x02_synthetic",
+  "profile": "pilot",
+  "seed": 42,
+  "train_n": 600,
+  "validation_n": 200,
+  "test_n": 200,
+  "explain_n": 48,
+  "proxy_corr": 0.85,
+  "shifted_proxy_corr": 0.2,
+  "shifted_shortcut_sign": -1.0
+}

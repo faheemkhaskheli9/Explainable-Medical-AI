@@ -1,6 +1,22 @@
 # Explainable Medical AI
 
-**Status:** Research design and implementation backlog; no experiments or clinical validation completed.
+**Status:** Basic CPU synthetic tabular pilot implemented and executed; medical images, full attribution comparison and clinical validation are pending.
+
+## Quickstart: implemented synthetic pilot (v0.1.0)
+
+Synthetic generator with informative, correlated, distractor and shortcut features; train-only logistic, shallow tree and boosted classifiers, known-function oracles and random-label control. Exact fixed-reference Shapley enumeration (not conditional SHAP), occlusion, global permutation importance, grouped perturbation and random-ranking control.
+
+```bash
+python -m venv .venv
+# Activate the virtual environment for your operating system.
+python -m pip install -c requirements-lock.txt -e .
+python -m unittest discover -s tests -v
+xai run synthetic --profile pilot --config configs/x01_x02_pilot.json --output runs/xai-pilot
+```
+
+The output directory must be new; choose another path for repeat runs. It contains a run manifest, case-level CSV and metric summary. See [measured synthetic example](examples/pilot/README.md), [metrics](examples/pilot/metrics.csv) and [provenance](examples/pilot/run.json). Two independent synthetic environments, six predictors including negative controls, 36 aggregate and 1,728 explanation-case rows. One deliberately shortcut-dependent logistic baseline has AUROC 0.978 in the clean synthetic environment and 0.120 under the changed shortcut/proxy environment. Not a medical result.
+
+Local source tests, wheel build and installed CLI reproduction passed on Python 3.12; Ruff and hosted CI are configured but were not executed locally. Synthetic pilot only, not patient care or a claim of research novelty. The [backlog](BACKLOG.md) tracks incomplete scope.
 
 ## Mission
 Develop a reproducible framework to measure whether explanations of medical machine-learning predictions are faithful to a model, stable under plausible perturbations, appropriately uncertain, and useful for understanding errors. The central output is evidence about explanation quality, not attractive heatmaps or an automated diagnostic system.
