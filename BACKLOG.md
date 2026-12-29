@@ -26,6 +26,37 @@ Statuses: OPEN / IN PROGRESS / BLOCKED / DONE. P0 = foundation/MVP; P1 = core re
 **Adversarial review:** synthetic causal structure is known but attribution of a learned model is not necessarily identical to causal importance. Correlated proxies and perturbations outside the data manifold can make metrics misleading; compare grouped/conditional perturbation controls and prediction sensitivity. A method may merely reflect the model's shortcut, not patient physiology. Inspect failure cases and changes in model predictions; do not use heatmaps or correlations as causal or clinical validation. If methods cannot be meaningfully compared under the same perturbation budget, narrow the primary endpoint before expanding.
 
 
+## Implementation blueprint — first 90 days
+
+This expands the active cycle within the authoritative backlog. Portfolio sequencing: QMI weeks 1–2 and 7–8, XAI weeks 3–4 and 9–10, REL weeks 5–6 and 11–12. Budget is 20 h/week total, approximately 80 h per repository; gates take precedence over dates. First releases remain independent. Shared models or data are optional and require rights/task compatibility.
+
+### Phase A: controlled tabular explanation benchmark (weeks 3–4, XAI-001–009)
+| Checkpoint | Build and verify |
+|---|---|
+| A1 | Establish installable package, offline CI and CLI, `src/xai/data.py`, `models.py`, `explainers.py`, `evaluation.py`, `reporting.py`, `cli.py` (split modules if warranted), `configs/x01_x02_pilot.yaml`, `tests/`, data/artifact ignore rules; manifest schema and leakage checks. |
+| A2 | Specify synthetic generator equations and seeds with informative, correlated proxy, distractor, immutable and changed-shortcut features, plus known-function informative and shortcut-dependent predictors. Freeze grouped split and alternate environments before model fit; test deterministic labels, generator-truth versus model-truth, train-only transforms, null features and oracle predictions. |
+| A3 | Fit logistic, shallow tree and small boosted baselines with recorded probabilistic outputs. Implement applicable coefficient, permutation and SHAP adapters; independently test attribution shape, feature IDs, expected oracle response and sign/reference conventions. Fix explanation budget, background and evaluation cases. |
+| A4 | Implement independent/grouped perturbation, random/least-important ranking, null/shortcut and randomized-model controls. Compare attribution change to prediction change; predeclare comparable-distance/prediction filters, sensitivity to masker, separate ranking/faithfulness/stability and failures. Record seed counts; target 3 if feasible. |
+| A5 | Execute X01–X02 via `xai run synthetic --profile pilot`; save predictions, attribution table, metric tables, paired differences/intervals, false-positive attribution and failure cases, run manifest, runtime and test logs. Complete focused full-method comparison of XAI-TRIS, SHAP fragility and recent medical metric validation. |
+
+**Release A gate:** testable known-model oracle plus real held-out X01–X02 comparison; XAI-001–009 complete. An incomplete comparator or seed is explicitly flagged; do not claim M0 complete prematurely.
+
+### Phase B: controlled image explanation benchmark (weeks 9–10, XAI-010–012)
+| Checkpoint | Build and verify |
+|---|---|
+| B1 | Lock one small binary MedMNIST dataset after rights/grouping audit (candidate same task as REL when compatible, not required). Document image resolution, standard split, labels and grouping limits. Train lightweight CNN or use frozen compatible authorized REL baseline; record exact checkpoint hash and held-out set. |
+| B2 | Implement occlusion, Integrated Gradients and Grad-CAM with common feature alignment, fixed class target and matched case sets; include random map, edge control, model-parameter randomization; test artificial spatial fixture and attribution shape/alignment. |
+| B3 | Execute X03–X04: deletion/insertion or other predeclared perturbation outcome using two declared replacement schemes; compare explanation stability across seeds and plausible nuisance/shortcut changes. Separate class-specific and agnostic explanations, flag method ranking reversals and prediction changes. No anatomical localization claims without valid annotations. |
+| B4 | Save `configs/x03_x04_pilot.yaml`, report comparing per-case and aggregate metrics, failed controls, actual runtime, example synthetic/rights-approved images and commands. If image data blocked, perform synthetic image fixture separately and mark M1 incomplete. |
+
+**Release B gate:** XAI-010–012 actual held-out runs, negative-control checks and method assumptions verified. After 90 days: XAI-013–016 counterfactual feasibility and robustness, using independent constraint validator, all-attempt denominator, nearest-valid baseline and matched search budgets. XAI-017 viewer only after measured results; authorized clinical and human studies remain conditional.
+
+### Engineering and evidence contract
+- Proposed commands are not implemented yet. CI: `ruff check .`, `pytest -q`, offline CPU toy smoke; pin installed dependencies and keep SHAP/Captum/PyTorch versions reproducible. No private images or employer clinical data.
+- Each `runs/<run_id>/` includes `run.json` (commit/config/data hashes, model/background/masker versions, seeds, hardware, duration, status), `metrics.csv`, `cases.csv` (synthetic or permitted identifiers), attribution outputs and failure log; publish only rights-approved aggregate or synthetic outputs. Add `experiments/X01_X02.md` and `experiments/X03_X04.md` with protocol, prior-art comparison and actual limitations.
+- If perturbations leave the distribution or an oracle/negative control fails, investigate before reporting. Avoid equating attribution with causal effects or agreement with clinical truth. Keep CPU tabular first, small image models on 16 GB RAM/6 GB VRAM; measure actual memory before larger model use.
+
+
 ## P0 — foundations and pilot
 | ID | Task | Depends | Definition of done |
 |---|---|---|---|
