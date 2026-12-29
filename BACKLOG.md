@@ -5,6 +5,25 @@ All tasks below are open; this is the authoritative backlog. Work in dependency 
 
 Statuses: OPEN / IN PROGRESS / BLOCKED / DONE. P0 = foundation/MVP; P1 = core research; P2 = expansion conditional on evidence/access. All acceptance criteria are engineering/research targets, not clinical standards. Every experiment must have versioned configuration, data provenance, fixed splits, actual results, code commit, reproduced commands and limitations. Negative results count; fabricated values never count.
 
+## Active implementation cycle — 2026-12-29
+
+**Focus:** X01–X02, reproducible synthetic explanation benchmark. This is the second two-week block (weeks 3–4) of a six-week portfolio cycle across the three medical research repositories, approximately 40 focused hours (4 hours/day, 5 days/week). These are estimates, not completion claims. All tasks remain OPEN until verified.
+
+| Working block | Existing tasks | Concrete output and acceptance check |
+|---|---|---|
+| 1 (6 h) | XAI-001,003 | Installable Python package, typed config/CLI, locked dependencies, pytest/ruff CI; local synthetic dataset registry with source/version/group/label schema. CPU-only smoke run with no downloads. |
+| 2 (8 h) | XAI-002 | Evidence table of at least 10 relevant original studies on attribution faithfulness, model/label randomization, perturbation validity, correlated features and benchmark design. Compare controls and metrics; verify papers/docs; formulate a falsifiable gap and record objections before method implementation. |
+| 3 (8 h) | XAI-004,005 | Define a documented synthetic data-generating process: informative variables, correlated proxies, irrelevant features and a spurious feature with changed association across environments. Freeze grouped train/validation/test manifests; test leakage, train-only transform fitting, deterministic generation and known dependency fixture. |
+| 4 (8 h) | XAI-006,007 | Fit logistic, shallow tree and a small boosted model; record predictions and calibration; implement coefficient, permutation and applicable SHAP adapters with consistent feature IDs, fixed train-only background and documented evaluation budget. Test attribution contracts and toy fixtures. |
+| 5 (10 h) | XAI-008,009 | Implement grouped/independent perturbation comparison, random ranking and model randomization controls, rank/stability checks and invalid-case flags; run X01–X02 on locked held-out cases. Export per-case scores, paired aggregate differences, uncertainty intervals, failure examples and resource profile. |
+
+**First executable result:** one CPU command (proposed `xai run synthetic --profile pilot`) writes a run manifest, predictions, attribution results and benchmark table/plots. Compare at least the specified transparent and post-hoc baselines where applicable; specify local/global attribution separately, comparator budgets, sign/ranking policy, background and perturbation scheme. Target three training seeds if feasible; record any incomplete runs and report the actual seed count. Include random ranking and a randomized-model control; no single composite trust score.
+
+**Gate to the following cycle:** complete XAI-001–009 with test/CI status and inspected X01–X02 artifacts. If the schedule runs out, report exactly which comparators or controls are missing; do not label M0 complete. Next prioritize XAI-010–012 (small image task, CNN, occlusion, Integrated Gradients and Grad-CAM with edge/random and model-randomization controls). Coordinate a potential common image task with Medical-AI-Reliability: reuse only authorized data manifests/split conventions and frozen model artifacts after checking task compatibility. Keep counterfactuals and viewer deferred until explanation results exist.
+
+**Adversarial review:** synthetic causal structure is known but attribution of a learned model is not necessarily identical to causal importance. Correlated proxies and perturbations outside the data manifold can make metrics misleading; compare grouped/conditional perturbation controls and prediction sensitivity. A method may merely reflect the model's shortcut, not patient physiology. Inspect failure cases and changes in model predictions; do not use heatmaps or correlations as causal or clinical validation. If methods cannot be meaningfully compared under the same perturbation budget, narrow the primary endpoint before expanding.
+
+
 ## P0 — foundations and pilot
 | ID | Task | Depends | Definition of done |
 |---|---|---|---|
