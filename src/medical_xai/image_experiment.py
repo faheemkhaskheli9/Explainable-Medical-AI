@@ -10,21 +10,22 @@ from .image_model import TinyCNN
 from .reporting import array_hash, stable_hash, write_run
 
 
-def run_image(output, path=None, sha256=None, terms_confirmed=False, seed=41):
+def run_image(output, path=None, sha256=None, terms_confirmed=False, seed=41, *, data_seed=None):
     start = perf_counter()
+    data_seed = seed if data_seed is None else data_seed
     if path:
         splits, digest = load_binary_npz(path, sha256 or "", terms_confirmed=terms_confirmed)
         environments = {"local_test": splits["test"]}
     else:
-        splits = toy_splits(seed)
+        splits = toy_splits(data_seed)
         digest = None
         environments = {"toy_test": splits["test"],
-                        "toy_shortcut_shift": generate_images(80, seed + 3, "shift", shortcut_sign=-1)}
+                        "toy_shortcut_shift": generate_images(80, data_seed + 3, "shift", shortcut_sign=-1)}
     train = splits["train"]
     model = TinyCNN.initialize(seed).fit(train.images, train.labels, seed=seed)
     random_model = TinyCNN.initialize(seed + 99)
     reference_mean = float(train.images.mean())
-    config = {"experiment": "x03_x04_image_pilot", "seed": seed, "epochs": 12,
+    config = {"experiment": "x03_x04_image_pilot", "seed": seed, "data_seed": data_seed, "epochs": 12,
               "explain_n": 12, "ig_steps": 24, "pixel_fraction": .2,
               "baseline": ["zero", "train_mean"], "data_sha256": digest,
               "model_contract": "tiny-cnn-v1", "grouping": "synthetic" if not path else "unknown"}
@@ -35,7 +36,7 @@ def run_image(output, path=None, sha256=None, terms_confirmed=False, seed=41):
     hashes = {role + "-images": array_hash(s.images) for role, s in splits.items()}
     hashes.update({role + "-labels": array_hash(s.labels) for role, s in splits.items()})
     rows, cases = [], []
-    rng = np.random.default_rng(seed + 10)
+    rng = np.random.default_rng(data_seed + 10)
     for environment, split in environments.items():
         probs = model.predict(split.images)
         hashes[environment + "-images"] = array_hash(split.images)

@@ -1,0 +1,58 @@
+{
+  "status": "completed_synthetic_pilot",
+  "clinical_validation": false,
+  "config": {
+    "experiment": "x03_x04_image_pilot",
+    "seed": 43,
+    "data_seed": 41,
+    "epochs": 12,
+    "explain_n": 12,
+    "ig_steps": 24,
+    "pixel_fraction": 0.2,
+    "baseline": [
+      "zero",
+      "train_mean"
+    ],
+    "data_sha256": null,
+    "model_contract": "tiny-cnn-v1",
+    "grouping": "synthetic",
+    "model_parameter_sha256": "78ab53b6f8929e5b025eb96f8f2281e5775c2a08a9dd8a83f483a7fa4e123159",
+    "split_sizes": {
+      "train": 256,
+      "val": 80,
+      "test": 80
+    }
+  },
+  "config_sha256": "f604106c9e7224a337f753f50df23629760717d16e2846084ad8bd004da790c0",
+  "input_hashes": {
+    "train-images": "e636ae9b68dffe181faf3506c034020e25cc12d2288647fb9c3cf9db7297ed0a",
+    "val-images": "d43f06a58cb75df63cb9ec052ef6e9d55f613bb60ed349531814a5b00b0a18f5",
+    "test-images": "1791abfa27485028c4435416bcadb02bbe91638fa487aa447a482e5be291d4f6",
+    "train-labels": "243cce6e2b9e4a8f95bfe4461b132a5fca851cb0e93a81e23c6982e56d05d9d2",
+    "val-labels": "dfee48a6883334ce58d3483ea8e9fd92140e9896a44c25b3c8b5eb3b68d879c9",
+    "test-labels": "3a677e409b5f3bb667925dcddcf0b430cb098ae446eb6b42d9e1718851b9f799",
+    "toy_test-images": "1791abfa27485028c4435416bcadb02bbe91638fa487aa447a482e5be291d4f6",
+    "toy_test-labels": "3a677e409b5f3bb667925dcddcf0b430cb098ae446eb6b42d9e1718851b9f799",
+    "toy_shortcut_shift-images": "fe5bbdafc0e66d3992ac714db92a3118c17887d5adb644b4843020c59645b77a",
+    "toy_shortcut_shift-labels": "85fc4e2685f49152d2a191242ed33b213f9601e23bb08ff7619c2db43917ac47"
+  },
+  "git_commit": "f1b7f0b4c976d98dcc5ec5c1d6241e7d63f0bc76",
+  "source_sha256": "2e6c8a6ad7c5358af8ad62b81d1eec4d58964ebeceaa55ef03c907237936c988",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0"
+  },
+  "duration_seconds": 4.860658375999947,
+  "limitations": [
+    "Single small NumPy CNN and one seed; no clinical utility evidence.",
+    "Two declared constant replacement baselines; replacement may be off-manifold.",
+    "Grad-CAM is class-specific and uses the model's predicted class fixed before perturbation.",
+    "Synthetic signal localization differs from model faithfulness. No patient-level metadata.",
+    "No medical dataset accessed."
+  ],
+  "metric_rows": 24,
+  "case_rows": 288
+}

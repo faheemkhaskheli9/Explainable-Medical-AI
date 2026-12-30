@@ -92,3 +92,7 @@ Python package modules: `data`, `models`, `explainers`, `counterfactuals`, `eval
 - Explicit case analysis of failures, not only selected successful explanations.
 
 See [research protocol](RESEARCH_PROTOCOL.md) and [implementation backlog](BACKLOG.md) for specifications. Sources are listed in the protocol. This is research software only, not for patient care.
+
+### Fixed-data repeatability study
+
+Run `xai run repeat --output runs/repeat` for three training seeds and fixed synthetic data. See [phase 3 plan](experiments/phase3.md) and [measured results](examples/phase3/README.md). Seed SD is descriptive, not a patient-level confidence interval.

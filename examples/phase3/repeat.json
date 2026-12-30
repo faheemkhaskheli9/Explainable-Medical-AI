@@ -1,0 +1,48 @@
+{
+  "status": "completed_synthetic_repeatability_pilot",
+  "clinical_validation": false,
+  "training_seeds": [
+    41,
+    42,
+    43
+  ],
+  "data_seed": 41,
+  "input_hashes": {
+    "train-images": "e636ae9b68dffe181faf3506c034020e25cc12d2288647fb9c3cf9db7297ed0a",
+    "val-images": "d43f06a58cb75df63cb9ec052ef6e9d55f613bb60ed349531814a5b00b0a18f5",
+    "test-images": "1791abfa27485028c4435416bcadb02bbe91638fa487aa447a482e5be291d4f6",
+    "train-labels": "243cce6e2b9e4a8f95bfe4461b132a5fca851cb0e93a81e23c6982e56d05d9d2",
+    "val-labels": "dfee48a6883334ce58d3483ea8e9fd92140e9896a44c25b3c8b5eb3b68d879c9",
+    "test-labels": "3a677e409b5f3bb667925dcddcf0b430cb098ae446eb6b42d9e1718851b9f799",
+    "toy_test-images": "1791abfa27485028c4435416bcadb02bbe91638fa487aa447a482e5be291d4f6",
+    "toy_test-labels": "3a677e409b5f3bb667925dcddcf0b430cb098ae446eb6b42d9e1718851b9f799",
+    "toy_shortcut_shift-images": "fe5bbdafc0e66d3992ac714db92a3118c17887d5adb644b4843020c59645b77a",
+    "toy_shortcut_shift-labels": "85fc4e2685f49152d2a191242ed33b213f9601e23bb08ff7619c2db43917ac47"
+  },
+  "child_manifest_sha256": {
+    "41": "02f48f39185db5f73da5f3adc571a8ed0d7864632389bb1dc7da86bf22050709",
+    "42": "d9fb864dca9bd132b9f97f16db2f1be7de1f1e0780035f78c9f70774de3c906b",
+    "43": "bee6f5bdfb0bc3be9f142dcb6c8486e7ecaef95a1f5c04339bed66bf0a147782"
+  },
+  "group_keys": [
+    "environment",
+    "baseline",
+    "method"
+  ],
+  "metric_keys": [
+    "mean_deletion_logit_drop",
+    "mean_insertion_logit_gain",
+    "mean_synthetic_signal_concentration",
+    "mean_synthetic_shortcut_concentration"
+  ],
+  "comparator": [
+    2,
+    "random_control"
+  ],
+  "summary_rows": 176,
+  "limitations": [
+    "Fixed synthetic cases across seeds; SD is not a population CI.",
+    "Contrasts are condition-matched within each seed.",
+    "No clinical dataset or external validation."
+  ]
+}

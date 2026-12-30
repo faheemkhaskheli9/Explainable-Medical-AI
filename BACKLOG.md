@@ -20,6 +20,12 @@ XAI-010–012: IN PROGRESS with a trainable tiny CNN and binary local NPZ adapte
 **Measured phase-2 evidence:** 24 aggregate and 288 explanation rows; 80 independent clean and 80 inverted-shortcut synthetic shape examples, 12 explained per environment, one seed. [Metrics](examples/phase2/metrics.csv) and [provenance](examples/phase2/run.json). Do not interpret high toy AUROC as clinical accuracy, or localization as faithfulness. Next: verify official dataset and terms and group/split metadata, reproduce image baseline on authorized data, repeat multiple seeds and assess explanations under independent corruption/shortcut conditions; counterfactuals remain subsequent. M0 and M1 remain incomplete.
 
 
+## Implementation status — phase 3 (2026-12-29)
+
+XAI-010–012: IN PROGRESS. Three fixed-data training-seed repetitions implemented and executed. Fixed input hashes verified; condition-matched contrasts, per-seed metrics, descriptive mean/sample SD/range/valid counts, child manifests and regression tests available. [Plan and adversarial review](experiments/phase3.md); [actual results](examples/phase3/README.md). 72 seed-level and 176 descriptive/contrast metric rows; on the shifted toy set with zero masker, IG minus random mean deletion logit drop was +0.624 (seed SD 0.123). This compares conditional metric averages, not cross-model map agreement. Nor does it establish clinical faithfulness.
+
+Local tests: 11 passed. Hosted CI repeat smoke configured; remote status pending. Next: audit dataset terms and patient grouping; add fixed-target cross-seed map agreement and prediction-conditioned explanations before authorized image benchmarking. M0/M1 remain incomplete.
+
 ## Active implementation cycle — 2026-12-29
 
 **Focus:** X01–X02, reproducible synthetic explanation benchmark. This is the second two-week block (weeks 3–4) of a six-week portfolio cycle across the three medical research repositories, approximately 40 focused hours (4 hours/day, 5 days/week). These are estimates, not completion claims. Task statuses are tracked below; no experiment is complete until verified.
