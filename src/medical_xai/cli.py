@@ -21,14 +21,21 @@ def main(argv=None):
     parser.add_argument("--data-seed", type=int)
     args = parser.parse_args(argv)
     if args.experiment == "repeat":
-        if args.config or args.dataset or args.sha256 or args.confirm_data_terms:
-            parser.error("repeat is restricted to the synthetic benchmark")
+        if args.config:
+            parser.error("repeat does not accept tabular config")
+        if args.dataset and (not args.sha256 or not args.confirm_data_terms):
+            parser.error("local data requires --sha256 and --confirm-data-terms")
+        if not args.dataset and (args.sha256 or args.confirm_data_terms):
+            parser.error("--sha256 and --confirm-data-terms require --dataset")
+        extra = ({"path": args.dataset, "sha256": args.sha256,
+                  "terms_confirmed": args.confirm_data_terms} if args.dataset else None)
         run_repeated(
             args.output, run_image, seeds=args.seeds or (41, 42, 43),
             data_seed=41 if args.data_seed is None else args.data_seed,
             group_keys=('environment', 'baseline', 'method'),
             metric_keys=('mean_deletion_logit_drop', 'mean_insertion_logit_gain', 'mean_synthetic_signal_concentration', 'mean_synthetic_shortcut_concentration'),
             comparator=(2, 'random_control'),
+            synthetic=not bool(args.dataset), runner_kwargs=extra,
         )
         print(f"Repeatability artifacts: {args.output}")
         return
