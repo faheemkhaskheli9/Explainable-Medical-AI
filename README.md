@@ -100,3 +100,8 @@ Run `xai run repeat --output runs/repeat` for three training seeds and fixed syn
 ### Public dataset acquisition
 
 See [Phase 4 dataset workflow](experiments/phase4.md) for official sources, checksums, commands and limitations.
+
+### Constrained counterfactual benchmark (X05–X07)
+
+Run `xai run counterfactuals --output runs/cf-pilot` to compare `nearest_valid`, `unconstrained`, and `constrained` counterfactual search under a matched evaluation budget with an independent constraint validator (immutable features, training ranges, and observed `proxy_a | signal_a` dependency). See [Phase 5 plan and measured results](experiments/phase5_counterfactuals.md). Observed dependencies are statistical constraints, not causal treatment effects.
+

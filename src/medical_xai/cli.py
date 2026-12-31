@@ -2,15 +2,16 @@ import argparse
 import json
 from pathlib import Path
 
+from .cf_experiment import DEFAULT_CF_CONFIG, run_counterfactuals
 from .experiment import DEFAULT_CONFIG, run
-from .repeated import run_repeated
 from .image_experiment import run_image
+from .repeated import run_repeated
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Synthetic explanation benchmark")
     parser.add_argument("command", choices=["run"])
-    parser.add_argument("experiment", choices=["synthetic", "image", "repeat"])
+    parser.add_argument("experiment", choices=["synthetic", "image", "repeat", "counterfactuals"])
     parser.add_argument("--profile", choices=["pilot"], default="pilot")
     parser.add_argument("--config", type=Path)
     parser.add_argument("--output", type=Path, default=Path("runs/xai-pilot"))
@@ -20,6 +21,13 @@ def main(argv=None):
     parser.add_argument("--seeds", nargs="+", type=int)
     parser.add_argument("--data-seed", type=int)
     args = parser.parse_args(argv)
+    if args.experiment == "counterfactuals":
+        if args.dataset or args.sha256 or args.confirm_data_terms or args.seeds is not None or args.data_seed is not None:
+            parser.error("counterfactuals only accepts --config and --output")
+        config = json.loads(args.config.read_text()) if args.config else DEFAULT_CF_CONFIG
+        run_counterfactuals(args.output, config)
+        print(f"Counterfactual pilot artifacts: {args.output}")
+        return
     if args.experiment == "repeat":
         if args.config:
             parser.error("repeat does not accept tabular config")
