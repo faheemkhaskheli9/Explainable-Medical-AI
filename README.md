@@ -95,7 +95,7 @@ See [research protocol](RESEARCH_PROTOCOL.md) and [implementation backlog](BACKL
 
 ### Fixed-data repeatability study
 
-Run `xai run repeat --output runs/repeat` for three training seeds and fixed synthetic data. See [phase 3 plan](experiments/phase3.md) and [measured results](examples/phase3/README.md). Seed SD is descriptive, not a patient-level confidence interval.
+Run `xai run repeat --output runs/repeat` for three training seeds and fixed synthetic data, or pass `--dataset ... --sha256 ... --confirm-data-terms` to repeat on a verified local binary NPZ dataset. See [phase 3 plan](experiments/phase3.md) and [measured results](examples/phase3/README.md). Seed SD is descriptive, not a patient-level confidence interval.
 
 ### Public dataset acquisition
 
