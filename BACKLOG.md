@@ -34,6 +34,10 @@ XAI-010–012: IN PROGRESS. Pinned public dataset acquisition, checksum gate, lo
 
 XAI-013–016: IN PROGRESS. Implemented `counterfactuals.py` (train-fitted `CounterfactualSpec`, independent `validate_counterfactual`, and matched-budget `nearest_valid`, `unconstrained`, and `constrained` search), `cf_experiment.py`, and `xai run counterfactuals` CLI. Tests: 18 passed; ruff clean. [Plan, commands and measured synthetic results](experiments/phase5_counterfactuals.md). On the synthetic structural benchmark (32 cases/env, budget=200), `nearest_valid` and `unconstrained` achieve 1.00 outcome validity with 0.00 valid-and-feasible, whereas `constrained` reaches 1.00 on `informative_oracle`, 0.88 (0.84 shifted) on `logistic` at roughly 2× normalized L2 distance, 0.41–0.47 on shortcut-reliant `tree`/`boosted` models (0.28–0.31 shifted), and 0.00 on the `shortcut_oracle` infeasibility negative control. Multi-seed counterfactual sweeps, viewer (XAI-017), XAI-002, and real MedMNIST execution remain OPEN.
 
+## Implementation status — phase 6 viewer & benchmark card (2026-12-31)
+
+XAI-017 and XAI-018: IN PROGRESS. Implemented `viewer.py` (`xai view --runs ... --output viewer.html`: zero-dependency offline HTML viewer with non-clinical banner, provenance, explicit limitations, separate aggregate metrics, and filterable failure/infeasible case inspector) and `BENCHMARK_CARD.md` (dataset/method summary, measured failure cases, reproducibility contract, and applicable CLAIM transparency items). Tests: 20 passed; ruff clean; CI smoke generates a combined HTML viewer from attribution and counterfactual runs. Real MedMNIST execution, full XAI-002 prior-art contrast, and P2 clinical/human studies remain OPEN.
+
 ## Active implementation cycle — 2026-12-29
 
 **Focus:** X01–X02, reproducible synthetic explanation benchmark. This is the second two-week block (weeks 3–4) of a six-week portfolio cycle across the three medical research repositories, approximately 40 focused hours (4 hours/day, 5 days/week). These are estimates, not completion claims. Task statuses are tracked below; no experiment is complete until verified.
