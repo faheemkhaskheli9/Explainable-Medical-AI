@@ -105,3 +105,12 @@ See [Phase 4 dataset workflow](experiments/phase4.md) for official sources, chec
 
 Run `xai run counterfactuals --output runs/cf-pilot` to compare `nearest_valid`, `unconstrained`, and `constrained` counterfactual search under a matched evaluation budget with an independent constraint validator (immutable features, training ranges, and observed `proxy_a | signal_a` dependency). See [Phase 5 plan and measured results](experiments/phase5_counterfactuals.md). Observed dependencies are statistical constraints, not causal treatment effects.
 
+### Research viewer and benchmark card (XAI-017–018)
+
+Generate an offline, self-contained HTML viewer from completed runs:
+```bash
+xai view --runs runs/xai-pilot runs/cf-pilot --output runs/viewer.html
+```
+See [BENCHMARK_CARD.md](BENCHMARK_CARD.md) for the dataset/method summary, representative failure cases, reproducibility contract, and limitations.
+
+
