@@ -3,6 +3,12 @@
 All notable changes to `explainable-medical-ai` are documented in this file.
 This repository is research software only and is not validated for clinical care.
 
+## [0.4.0] - 2027-01-02
+
+### Added
+- Cross-seed pixel-map rank agreement (`map_agreement.csv`, Spearman rank correlation & top-20% pixel Jaccard overlap, reported overall and prediction-matched) in `xai run repeat --target image` with saved `attributions.npz` (#8).
+- Full-method prior-art contrast table (`XAI-002` closed for the synthetic/local suite) in `LITERATURE_REVIEW.md` and updated `BENCHMARK_CARD.md` (#7).
+
 ## [0.3.0] - 2027-01-02
 
 ### Added
