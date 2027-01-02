@@ -3,6 +3,11 @@
 All notable changes to `explainable-medical-ai` are documented in this file.
 This repository is research software only and is not validated for clinical care.
 
+## [0.8.0] - 2027-01-02
+
+### Added
+- TCAV-style Concept Activation Vector and shortcut-concept sensitivity audit (`xai run concepts`, `src/medical_xai/concepts.py`) on `TinyCNN` quadrant-pooled activations comparing `signal_shape`, `shortcut_corner`, and a 10-seed `random_concept_control` across shortcut-trained vs. neutral-trained models, flagging weak CAVs (`cav_val_auroc < 0.70`) as invalid (#16).
+
 ## [0.7.0] - 2027-01-02
 
 ### Added
