@@ -7,13 +7,14 @@ from .experiment import DEFAULT_CONFIG, run
 from .image_experiment import run_image
 from .paired_audit import run_paired_audit
 from .repeated import run_repeated
+from .sanity import run_sanity_checks
 from .viewer import render_viewer
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Synthetic explanation benchmark")
     parser.add_argument("command", choices=["run", "view"])
-    parser.add_argument("experiment", nargs="?", choices=["synthetic", "image", "repeat", "counterfactuals", "paired"])
+    parser.add_argument("experiment", nargs="?", choices=["synthetic", "image", "repeat", "counterfactuals", "paired", "sanity"])
     parser.add_argument("--profile", choices=["pilot"], default="pilot")
     parser.add_argument("--config", type=Path)
     parser.add_argument("--output", type=Path, default=Path("runs/xai-pilot"))
@@ -34,7 +35,19 @@ def main(argv=None):
     if args.runs:
         parser.error("--runs is only for view")
     if args.experiment is None:
-        parser.error("run requires an experiment (synthetic, image, repeat, counterfactuals, paired)")
+        parser.error("run requires an experiment (synthetic, image, repeat, counterfactuals, paired, sanity)")
+    if args.experiment == "sanity":
+        if args.config or args.seeds is not None:
+            parser.error("sanity does not accept --config or --seeds")
+        if args.dataset and (not args.sha256 or not args.confirm_data_terms):
+            parser.error("local data requires --sha256 and --confirm-data-terms")
+        if not args.dataset and (args.sha256 or args.confirm_data_terms):
+            parser.error("--sha256 and --confirm-data-terms require --dataset")
+        run_sanity_checks(
+            args.output, args.dataset, args.sha256, args.confirm_data_terms, data_seed=args.data_seed
+        )
+        print(f"Sanity check artifacts: {args.output}")
+        return
     if args.experiment == "paired":
         if args.config or args.seeds is not None:
             parser.error("paired does not accept --config or --seeds")
