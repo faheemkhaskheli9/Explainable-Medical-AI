@@ -3,6 +3,11 @@
 All notable changes to `explainable-medical-ai` are documented in this file.
 This repository is research software only and is not validated for clinical care.
 
+## [0.5.0] - 2027-01-02
+
+### Added
+- Distance- and prediction-conditioned local attribution fragility (`local_attribution_fragility` in `explainers.py` and `experiment.py`, measuring top-1 flip rate and Spearman rank correlation across nearby neighbors with `|Δp| <= 0.05`) (#10).
+
 ## [0.4.0] - 2027-01-02
 
 ### Added
