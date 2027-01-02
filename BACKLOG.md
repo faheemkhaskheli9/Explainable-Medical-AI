@@ -42,6 +42,10 @@ XAI-017 and XAI-018: IN PROGRESS. Implemented `viewer.py` (`xai view --runs ... 
 
 XAI-007–009 and XAI-016: IN PROGRESS. Added train-fitted Gaussian `conditional_shapley` and `ranking_agreement` to `explainers.py` and `experiment.py` (testing H2), and extended `xai run repeat` with `--target {image,synthetic,counterfactuals}` using strict `data_seed` vs. `seed` separation. Tests: 22 passed; ruff clean. [Plan and measured 3-seed results](experiments/phase7_conditional_repeat.md). On the synthetic benchmark, `conditional_shapley` shifts `mean_proxy_abs_score` from `0.0000 → 0.0789` on `informative_oracle` (top-1 agreement `0.708`, rank corr `0.641`), `0.0177 → 0.0637` on `logistic`, and `0.0337 → 0.0736` on `boosted`; 3-seed constrained counterfactuals expose high split-sensitivity in `tree` (`0.615 ± 0.130`). Real MedMNIST execution, full XAI-002 prior-art contrast, and P2 clinical/human studies remain OPEN.
 
+## Implementation status — phase 8 v0.3.0 release & XAI-002 prior-art gate (2027-01-02)
+
+XAI-002: DONE for the `v0.3.0` synthetic/local suite (external-package `SHAP`/`Captum`/`Quantus` and real-data cross-checks remain conditional). Added the full-method prior-art contrast table to [LITERATURE_REVIEW.md](LITERATURE_REVIEW.md), updated [BENCHMARK_CARD.md](BENCHMARK_CARD.md) to `v0.3.0`, published [CHANGELOG.md](CHANGELOG.md), and added CI wheel-build + installed-CLI verification (`v0.3.0` released). Real MedMNIST execution (`--local-file`), cross-seed pixel-map rank agreement, and P2 clinical/human studies (`XAI-022`) remain OPEN.
+
 ## Active implementation cycle — 2026-12-29
 
 **Focus:** X01–X02, reproducible synthetic explanation benchmark. This is the second two-week block (weeks 3–4) of a six-week portfolio cycle across the three medical research repositories, approximately 40 focused hours (4 hours/day, 5 days/week). These are estimates, not completion claims. Task statuses are tracked below; no experiment is complete until verified.
