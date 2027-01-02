@@ -3,6 +3,11 @@
 All notable changes to `explainable-medical-ai` are documented in this file.
 This repository is research software only and is not validated for clinical care.
 
+## [0.6.0] - 2027-01-02
+
+### Added
+- Paired frozen-model reliability and explanation stability audit (`xai run paired`, `src/medical_xai/paired_audit.py`) linking case-level prediction error, validation-calibrated probability shift, and IG/Grad-CAM map stability across corruptions on the shared `TinyCNN` contract (#12).
+
 ## [0.5.0] - 2027-01-02
 
 ### Added
