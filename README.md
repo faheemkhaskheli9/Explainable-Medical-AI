@@ -1,6 +1,6 @@
 # Explainable Medical AI
 
-**Status:** Version 0.2.0: synthetic tabular and image explanation pilots executed; real medical-image and broader research validation remain pending.
+**Status:** Version 0.3.0: synthetic tabular, image, conditional Shapley, constrained counterfactual, multi-seed repeatability, and offline viewer pilots implemented; real medical-image and broader research validation remain pending.
 
 ## Quickstart: implemented synthetic pilot (v0.1.0)
 

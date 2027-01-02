@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to `explainable-medical-ai` are documented in this file.
+This repository is research software only and is not validated for clinical care.
+
+## [0.3.0] - 2027-01-02
+
+### Added
+- `H2` train-fitted Gaussian conditional Shapley explainer (`conditional_shapley`) and `ranking_agreement` diagnostics for correlated tabular features (#5).
+- Multi-seed repeatability support across `image`, `synthetic`, and `counterfactuals` targets via `xai run repeat --target {image,synthetic,counterfactuals}` (#5).
+- Constrained counterfactual validator (`XAI-013`–`016`) and `X05`–`X07` matched-budget benchmark via `xai run counterfactuals` (#2).
+- Zero-dependency offline HTML research viewer (`xai view`, `XAI-017`) and `BENCHMARK_CARD.md` (`XAI-018`) summarizing benchmark scope, failures, and limitations (#3).
+- Verified local `--dataset` support in `xai run repeat` (#1).
+- MIT License (#4).
+- Wheel build and installed-CLI verification step in GitHub Actions CI.
+
+## [0.2.0] - 2026-04-01
+
+### Added
+- Pinned public dataset acquisition and SHA-256 verification (`xai data acquire` / `verify`).
+- Fixed-data multi-seed repeatability evaluation (`xai run repeat`).
+- Image CNN attribution benchmark and local dataset adapter (`xai run image`).
+
+## [0.1.0] - 2026-03-01
+
+### Added
+- Initial synthetic tabular attribution and explanation benchmark (`xai run synthetic`).
+- Research governance documents (`RESEARCH_PLAN.md`, `LITERATURE_REVIEW.md`, `IMPLEMENTATION_BLUEPRINT.md`, `BACKLOG.md`).
