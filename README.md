@@ -113,4 +113,6 @@ xai view --runs runs/xai-pilot runs/cf-pilot --output runs/viewer.html
 ```
 See [BENCHMARK_CARD.md](BENCHMARK_CARD.md) for the dataset/method summary, representative failure cases, reproducibility contract, and limitations.
 
+## License
 
+[MIT](LICENSE)
