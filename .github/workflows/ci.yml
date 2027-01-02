@@ -21,7 +21,8 @@ jobs:
       - run: xai run repeat --seeds 17 18 --output runs/repeat-smoke
       - run: xai run counterfactuals --output runs/cf-smoke
       - run: xai run repeat --target synthetic --seeds 41 42 --output runs/repeat-syn-smoke
-      - run: xai view --runs runs/ci-smoke runs/cf-smoke --output runs/viewer.html
+      - run: xai run paired --output runs/paired-smoke
+      - run: xai view --runs runs/ci-smoke runs/cf-smoke runs/paired-smoke --output runs/viewer.html
       - name: Build wheel and verify installed CLI
         run: |
           python -m pip wheel --no-deps -w dist .
