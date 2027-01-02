@@ -161,3 +161,84 @@ def ranking_agreement(attrs_a, attrs_b) -> dict:
         "mean_rank_corr": float(np.mean(corrs)) if corrs else None,
     }
 
+
+def local_attribution_fragility(
+    predict,
+    explain_fn,
+    x,
+    base_attrs,
+    *,
+    feature_scale,
+    radius: float = 0.15,
+    max_prob_delta: float = 0.05,
+    n_neighbors: int = 6,
+    seed: int = 42,
+) -> dict:
+    """Measure local attribution fragility conditioned on distance and small prediction change.
+
+    Draws nearby perturbations at standardized L2 distance ``radius`` and retains only
+    neighbors that preserve the predicted class and satisfy ``|p(x') - p(x)| <= max_prob_delta``.
+    Reports top-1 flip rate and Spearman rank correlation separately from ``|Δp|``.
+    """
+    from scipy.stats import spearmanr
+
+    x_arr = np.asarray(x, dtype=float)
+    base = np.abs(np.asarray(base_attrs, dtype=float))
+    scale = np.maximum(np.asarray(feature_scale, dtype=float), 1e-6)
+    if x_arr.ndim != 2 or base.shape != x_arr.shape or scale.shape != (x_arr.shape[1],):
+        raise ValueError("mismatched shapes for local_attribution_fragility")
+    if radius <= 0 or max_prob_delta < 0 or n_neighbors < 1:
+        raise ValueError("invalid fragility parameters")
+
+    rng = np.random.default_rng(seed)
+    n, d = x_arr.shape
+    base_p = np.asarray(predict(x_arr), dtype=float)
+    base_top1 = np.argmax(base, axis=1)
+
+    # Generate all candidate neighbors in one vectorized batch: (n, n_neighbors, d)
+    dirs = rng.normal(size=(n, n_neighbors, d))
+    norms = np.linalg.norm(dirs, axis=2, keepdims=True)
+    norms = np.where(norms > 1e-12, norms, 1.0)
+    cand = x_arr[:, None, :] + (dirs / norms) * (radius * scale[None, None, :])
+    cand_flat = cand.reshape(n * n_neighbors, d)
+    cand_p = np.asarray(predict(cand_flat), dtype=float).reshape(n, n_neighbors)
+
+    matched_x = []
+    matched_case_idx = []
+    matched_deltas = []
+    for i in range(n):
+        for j in range(n_neighbors):
+            delta_p = abs(float(cand_p[i, j] - base_p[i]))
+            same_class = bool((cand_p[i, j] >= 0.5) == (base_p[i] >= 0.5))
+            if same_class and delta_p <= max_prob_delta:
+                matched_x.append(cand[i, j])
+                matched_case_idx.append(i)
+                matched_deltas.append(delta_p)
+
+    if not matched_x:
+        return {
+            "matched_neighbors": 0,
+            "top1_flip_rate": None,
+            "mean_rank_corr": None,
+            "mean_abs_pred_delta": None,
+        }
+
+    pert_attrs = np.abs(np.asarray(explain_fn(np.stack(matched_x, axis=0)), dtype=float))
+    flips = []
+    corrs = []
+    for idx_m, case_i in enumerate(matched_case_idx):
+        p_attr = pert_attrs[idx_m]
+        b_attr = base[case_i]
+        flips.append(int(np.argmax(p_attr) != base_top1[case_i]))
+        if np.std(p_attr) > 0 and np.std(b_attr) > 0:
+            rho = spearmanr(b_attr, p_attr).statistic
+            if np.isfinite(rho):
+                corrs.append(float(rho))
+
+    return {
+        "matched_neighbors": len(matched_x),
+        "top1_flip_rate": float(np.mean(flips)),
+        "mean_rank_corr": float(np.mean(corrs)) if corrs else None,
+        "mean_abs_pred_delta": float(np.mean(matched_deltas)),
+    }
+
