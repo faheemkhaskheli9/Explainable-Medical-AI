@@ -36,15 +36,22 @@ def run_image(output, path=None, sha256=None, terms_confirmed=False, seed=41, *,
     hashes = {role + "-images": array_hash(s.images) for role, s in splits.items()}
     hashes.update({role + "-labels": array_hash(s.labels) for role, s in splits.items()})
     rows, cases = [], []
+    saved_maps = {}
     rng = np.random.default_rng(data_seed + 10)
     for environment, split in environments.items():
         probs = model.predict(split.images)
         hashes[environment + "-images"] = array_hash(split.images)
         hashes[environment + "-labels"] = array_hash(split.labels)
         auc = float(roc_auc_score(split.labels, probs)) if len(np.unique(split.labels)) == 2 else None
-        for i in range(min(config["explain_n"], len(probs))):
+        n_exp = min(config["explain_n"], len(probs))
+        env_targets = []
+        env_cases = []
+        env_method_maps = {}
+        for i in range(n_exp):
             image = split.images[i]
             target = 1 if probs[i] >= .5 else 0
+            env_targets.append(target)
+            env_cases.append(str(split.ids[i]))
             sign = 1. if target == 1 else -1.
             random_map = rng.normal(size=image.shape)
             for baseline_name, value in [("zero", 0.), ("train_mean", reference_mean)]:
@@ -57,6 +64,9 @@ def run_image(output, path=None, sha256=None, terms_confirmed=False, seed=41, *,
                     "random_parameter_gradcam": random_model.gradcam(image[None], sign)[0],
                 }
                 for method, attr in attrs.items():
+                    env_method_maps.setdefault((baseline_name, method), []).append(
+                        np.asarray(attr, dtype=np.float32)
+                    )
                     entry = {"environment": environment, "case": split.ids[i],
                              "target_class": target, "label": int(split.labels[i]),
                              "prediction": float(probs[i]), "method": method, "baseline": baseline_name,
@@ -66,6 +76,10 @@ def run_image(output, path=None, sha256=None, terms_confirmed=False, seed=41, *,
                         entry["synthetic_signal_concentration"] = concentration(attr, split.signal_masks[i])
                         entry["synthetic_shortcut_concentration"] = concentration(attr, split.shortcut_masks[i])
                     cases.append(entry)
+        saved_maps[f"targets__{environment}"] = np.asarray(env_targets, dtype=np.int32)
+        saved_maps[f"cases__{environment}"] = np.asarray(env_cases)
+        for (baseline_name, method), maps_list in env_method_maps.items():
+            saved_maps[f"map__{environment}__{baseline_name}__{method}"] = np.stack(maps_list, axis=0)
         for baseline in config["baseline"]:
             for method in sorted({c["method"] for c in cases}):
                 c = [r for r in cases if r["environment"] == environment
@@ -86,4 +100,5 @@ def run_image(output, path=None, sha256=None, terms_confirmed=False, seed=41, *,
         "No medical dataset accessed." if not path else "Local data experiment; patient grouping unverified.",
     ], synthetic=not bool(path))
     model.save(output / "tiny_cnn.npz")
+    np.savez_compressed(output / "attributions.npz", **saved_maps)
     return rows
