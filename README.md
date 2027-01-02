@@ -1,6 +1,6 @@
 # Explainable Medical AI
 
-**Status:** Version 0.6.0: synthetic tabular, image, conditional Shapley, local attribution fragility, paired frozen-model reliability-explanation audit, constrained counterfactual, multi-seed repeatability with cross-seed pixel-map rank agreement, prior-art contrast (`XAI-002`), and offline viewer implemented; real medical-image and broader research validation remain pending.
+**Status:** Version 0.7.0: synthetic tabular, image, conditional Shapley, local attribution fragility, paired frozen-model reliability-explanation audit, Adebayo parameter/label randomization sanity checks, constrained counterfactual, multi-seed repeatability with cross-seed pixel-map rank agreement, prior-art contrast (`XAI-002`), and offline viewer implemented; real medical-image and broader research validation remain pending.
 
 ## Quickstart: implemented synthetic pilot (v0.1.0)
 

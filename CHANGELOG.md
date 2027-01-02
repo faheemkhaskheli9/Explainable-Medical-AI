@@ -3,6 +3,11 @@
 All notable changes to `explainable-medical-ai` are documented in this file.
 This repository is research software only and is not validated for clinical care.
 
+## [0.7.0] - 2027-01-02
+
+### Added
+- Adebayo et al. parameter and label randomization sanity checks (`xai run sanity`, `src/medical_xai/sanity_checks.py`) comparing trained `TinyCNN` attributions (Grad-CAM, Integrated Gradients, block occlusion) against cascading top-layer / full parameter randomization and label-randomization controls via Spearman rank correlation, SSIM, and top-20% pixel Jaccard overlap (#14).
+
 ## [0.6.0] - 2027-01-02
 
 ### Added
