@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from .cf_experiment import DEFAULT_CF_CONFIG, run_counterfactuals
+from .concepts import run_concept_audit
 from .experiment import DEFAULT_CONFIG, run
 from .image_experiment import run_image
 from .paired_audit import run_paired_audit
@@ -14,7 +15,7 @@ from .viewer import render_viewer
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Synthetic explanation benchmark")
     parser.add_argument("command", choices=["run", "view"])
-    parser.add_argument("experiment", nargs="?", choices=["synthetic", "image", "repeat", "counterfactuals", "paired", "sanity"])
+    parser.add_argument("experiment", nargs="?", choices=["synthetic", "image", "repeat", "counterfactuals", "paired", "sanity", "concepts"])
     parser.add_argument("--profile", choices=["pilot"], default="pilot")
     parser.add_argument("--config", type=Path)
     parser.add_argument("--output", type=Path, default=Path("runs/xai-pilot"))
@@ -35,7 +36,13 @@ def main(argv=None):
     if args.runs:
         parser.error("--runs is only for view")
     if args.experiment is None:
-        parser.error("run requires an experiment (synthetic, image, repeat, counterfactuals, paired, sanity)")
+        parser.error("run requires an experiment (synthetic, image, repeat, counterfactuals, paired, sanity, concepts)")
+    if args.experiment == "concepts":
+        if args.config or args.dataset or args.sha256 or args.confirm_data_terms or args.seeds is not None:
+            parser.error("concepts only accepts --output and --data-seed")
+        run_concept_audit(args.output, data_seed=args.data_seed)
+        print(f"Concept CAV audit artifacts: {args.output}")
+        return
     if args.experiment == "sanity":
         if args.config or args.seeds is not None:
             parser.error("sanity does not accept --config or --seeds")
