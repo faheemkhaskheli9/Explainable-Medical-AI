@@ -113,6 +113,15 @@ xai view --runs runs/xai-pilot runs/cf-pilot --output runs/viewer.html
 ```
 See [BENCHMARK_CARD.md](BENCHMARK_CARD.md) for the dataset/method summary, representative failure cases, reproducibility contract, and limitations.
 
+### Conditional on-manifold Shapley (H2) and multi-seed tabular/counterfactual repeats
+
+`xai run synthetic` now includes train-fitted Gaussian `conditional_shapley` alongside `fixed_reference_shapley` and ranking-agreement metrics. Run fixed-data multi-seed repeatability on tabular attributions or counterfactuals via:
+```bash
+xai run repeat --target synthetic --seeds 41 42 43 --output runs/rep-syn
+xai run repeat --target counterfactuals --seeds 41 42 43 --output runs/rep-cf
+```
+See [Phase 7 plan and measured results](experiments/phase7_conditional_repeat.md).
+
 ## License
 
 [MIT](LICENSE)

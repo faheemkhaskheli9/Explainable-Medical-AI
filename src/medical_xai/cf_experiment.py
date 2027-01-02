@@ -30,22 +30,26 @@ DEFAULT_CF_CONFIG = {
 }
 
 
-def run_counterfactuals(output: Path, config=None):
+def run_counterfactuals(output: Path, config=None, *, seed: int | None = None, data_seed: int | None = None):
     t0 = perf_counter()
     cfg = DEFAULT_CF_CONFIG.copy() if config is None else {**DEFAULT_CF_CONFIG, **config}
-    seed = cfg["seed"]
+    if seed is not None:
+        cfg["seed"] = int(seed)
+    train_seed = int(cfg["seed"])
+    d_seed = train_seed if data_seed is None else int(data_seed)
+    cfg["data_seed"] = d_seed
     budget = int(cfg["budget"])
     if not 1 <= cfg["explain_n"] <= cfg["test_n"]:
         raise ValueError("explain_n must be between 1 and test_n")
     if budget < 2:
         raise ValueError("budget must be >= 2")
 
-    train = generate(cfg["train_n"], seed, "train", proxy_corr=cfg["proxy_corr"])
-    validation = generate(cfg["validation_n"], seed + 1, "validation", proxy_corr=cfg["proxy_corr"])
-    clean = generate(cfg["test_n"], seed + 2, "test_clean", proxy_corr=cfg["proxy_corr"])
+    train = generate(cfg["train_n"], d_seed, "train", proxy_corr=cfg["proxy_corr"])
+    validation = generate(cfg["validation_n"], d_seed + 1, "validation", proxy_corr=cfg["proxy_corr"])
+    clean = generate(cfg["test_n"], d_seed + 2, "test_clean", proxy_corr=cfg["proxy_corr"])
     shifted = generate(
         cfg["test_n"],
-        seed + 3,
+        d_seed + 3,
         "test_shift",
         shortcut_sign=cfg["shifted_shortcut_sign"],
         proxy_corr=cfg["shifted_proxy_corr"],
@@ -56,7 +60,7 @@ def run_counterfactuals(output: Path, config=None):
         train.x,
         residual_quantile=float(cfg["residual_quantile"]),
     )
-    models = fit_models(train, seed)
+    models = fit_models(train, train_seed)
     predictors = {name: (lambda x, m=m: predict(m, x)) for name, m in models.items()}
     predictors.update({
         "informative_oracle": informative_oracle,
@@ -86,7 +90,7 @@ def run_counterfactuals(output: Path, config=None):
                 for i, (x0, cid, y_true, p0) in enumerate(zip(eval_x, eval_ids, eval_y, base_probs)):
                     pred_class = 1 if float(p0) >= spec.decision_threshold else 0
                     target_class = 1 - pred_class
-                    case_seed = seed * 1000 + i
+                    case_seed = train_seed * 1000 + i
                     if method_name == "nearest_valid":
                         res = nearest_valid_search(x0, target_class, fn, train.x, spec, budget=budget)
                     elif method_name == "unconstrained":
