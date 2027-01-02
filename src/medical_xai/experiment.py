@@ -7,7 +7,8 @@ from sklearn.metrics import roc_auc_score
 
 from .data import FEATURES, generate, verify_disjoint
 from .explainers import (conditional_shapley, fixed_reference_shapley, grouped_perturbation,
-                         occlusion, permutation_importance, ranking_agreement, top_feature_drop)
+                         local_attribution_fragility, occlusion, permutation_importance,
+                         ranking_agreement, top_feature_drop)
 from .models import fit_models, informative_oracle, predict, shortcut_oracle
 from .reporting import array_hash, write_run
 
@@ -58,6 +59,7 @@ def run(output: Path, config=None, *, seed: int | None = None, data_seed: int | 
     hashes["reference"] = array_hash(reference)
     for env, cohort in [("clean", clean), ("shifted", shifted)]:
         x = cohort.x[:cfg["explain_n"]]
+        feature_scale = np.maximum(train.x.std(axis=0), 1e-6)
         for name, fn in predictors.items():
             predictions = fn(cohort.x)
             discrimination = (float(roc_auc_score(cohort.y, predictions))
@@ -74,6 +76,16 @@ def run(output: Path, config=None, *, seed: int | None = None, data_seed: int | 
             completeness = float(np.max(np.abs(
                 shap.sum(axis=1) - (fn(x) - fn(np.broadcast_to(reference, x.shape)))
             )))
+            frag_by_method = {
+                "fixed_reference_shapley": local_attribution_fragility(
+                    fn, lambda arr, f=fn: fixed_reference_shapley(f, arr, reference),
+                    x, shap, feature_scale=feature_scale, seed=d_seed + 29,
+                ),
+                "occlusion": local_attribution_fragility(
+                    fn, lambda arr, f=fn: occlusion(f, arr, reference),
+                    x, oc, feature_scale=feature_scale, seed=d_seed + 29,
+                ),
+            }
             for method, attrs in [
                 ("fixed_reference_shapley", shap),
                 ("conditional_shapley", cond_shap),
@@ -82,6 +94,7 @@ def run(output: Path, config=None, *, seed: int | None = None, data_seed: int | 
             ]:
                 drop = top_feature_drop(fn, x, reference, attrs)
                 agree = ranking_agreement(attrs, shap)
+                frag = frag_by_method.get(method)
                 rows.append({
                     "environment": env, "model": name, "method": method,
                     "n_predictions": len(cohort.y), "n_explained": len(x),
@@ -93,6 +106,10 @@ def run(output: Path, config=None, *, seed: int | None = None, data_seed: int | 
                     "mean_shortcut_abs_score": None if method == "random_ranking_control" else float(np.abs(attrs[:, 4]).mean()),
                     "top1_agreement_with_fixed_shapley": agree["top1_agreement"],
                     "mean_rank_corr_with_fixed_shapley": agree["mean_rank_corr"],
+                    "fragility_matched_neighbors": frag["matched_neighbors"] if frag else None,
+                    "fragility_top1_flip_rate": frag["top1_flip_rate"] if frag else None,
+                    "fragility_mean_rank_corr": frag["mean_rank_corr"] if frag else None,
+                    "fragility_mean_abs_pred_delta": frag["mean_abs_pred_delta"] if frag else None,
                     "group_signal_proxy_abs_drop": float(np.abs(group[(0, 2)]).mean()),
                     "group_shortcut_abs_drop": float(np.abs(group[(4,)]).mean()),
                     "shapley_completeness_max_error": completeness if method == "fixed_reference_shapley" else None,
