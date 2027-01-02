@@ -20,4 +20,5 @@ jobs:
       - run: xai run image --profile pilot --output runs/image-smoke
       - run: xai run repeat --seeds 17 18 --output runs/repeat-smoke
       - run: xai run counterfactuals --output runs/cf-smoke
+      - run: xai run repeat --target synthetic --seeds 41 42 --output runs/repeat-syn-smoke
       - run: xai view --runs runs/ci-smoke runs/cf-smoke --output runs/viewer.html

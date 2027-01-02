@@ -38,6 +38,10 @@ XAI-013–016: IN PROGRESS. Implemented `counterfactuals.py` (train-fitted `Coun
 
 XAI-017 and XAI-018: IN PROGRESS. Implemented `viewer.py` (`xai view --runs ... --output viewer.html`: zero-dependency offline HTML viewer with non-clinical banner, provenance, explicit limitations, separate aggregate metrics, and filterable failure/infeasible case inspector) and `BENCHMARK_CARD.md` (dataset/method summary, measured failure cases, reproducibility contract, and applicable CLAIM transparency items). Tests: 20 passed; ruff clean; CI smoke generates a combined HTML viewer from attribution and counterfactual runs. Real MedMNIST execution, full XAI-002 prior-art contrast, and P2 clinical/human studies remain OPEN.
 
+## Implementation status — phase 7 H2 conditional Shapley & tabular/CF repeats (2027-01-02)
+
+XAI-007–009 and XAI-016: IN PROGRESS. Added train-fitted Gaussian `conditional_shapley` and `ranking_agreement` to `explainers.py` and `experiment.py` (testing H2), and extended `xai run repeat` with `--target {image,synthetic,counterfactuals}` using strict `data_seed` vs. `seed` separation. Tests: 22 passed; ruff clean. [Plan and measured 3-seed results](experiments/phase7_conditional_repeat.md). On the synthetic benchmark, `conditional_shapley` shifts `mean_proxy_abs_score` from `0.0000 → 0.0789` on `informative_oracle` (top-1 agreement `0.708`, rank corr `0.641`), `0.0177 → 0.0637` on `logistic`, and `0.0337 → 0.0736` on `boosted`; 3-seed constrained counterfactuals expose high split-sensitivity in `tree` (`0.615 ± 0.130`). Real MedMNIST execution, full XAI-002 prior-art contrast, and P2 clinical/human studies remain OPEN.
+
 ## Active implementation cycle — 2026-12-29
 
 **Focus:** X01–X02, reproducible synthetic explanation benchmark. This is the second two-week block (weeks 3–4) of a six-week portfolio cycle across the three medical research repositories, approximately 40 focused hours (4 hours/day, 5 days/week). These are estimates, not completion claims. Task statuses are tracked below; no experiment is complete until verified.
